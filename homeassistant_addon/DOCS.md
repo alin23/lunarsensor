@@ -13,7 +13,9 @@ Follow these steps to get the add-on installed on your system:
 
 ## How to use
 
-This add-on requires configuration for knowing where to fetch the lux data from:
+When Home Assistant has a single sensor with the `illuminance` device class, the add-on uses it and doesn't need any configuration.
+
+To use a different lux sensor:
 
 1. Click on the "Configuration" tab.
 2. Type in the entity ID of the lux sensor into the `sensor_entity_id` field.
@@ -27,9 +29,10 @@ Add-on configuration:
 sensor_entity_id: "sensor.lux"
 ```
 
-### Option: `sensor_entity_id` (required)
+### Option: `sensor_entity_id` (optional)
 
 Set it to the `entity_id` of the lux sensor you want to use for adapting monitor brightness.
+Leave it empty to use the only `illuminance` sensor in Home Assistant.
 
 ### Option: `color_entity_id` (optional)
 

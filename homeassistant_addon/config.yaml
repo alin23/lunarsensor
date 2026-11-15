@@ -28,9 +28,10 @@ arch:
 image: "ghcr.io/alin23/lunarsensor-{arch}"
 # Both optional: left empty, the add-on picks the only entity with device_class `illuminance`
 # it can find, so a one-click install needs no configuration.
-options:
-  sensor_entity_id: null
-  color_entity_id: null
+# Optional options live only in `schema`. The Supervisor merges `options` into what the user
+# saves and rejects any null value, even for a `str?` type, so a `null` default here made the
+# Configuration tab refuse to save and kept the add-on from starting.
+options: {}
 schema:
   sensor_entity_id: "str?"
   color_entity_id: "str?"
