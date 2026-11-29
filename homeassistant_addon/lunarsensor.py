@@ -32,10 +32,19 @@ HOST = os.getenv("HOST", "0.0.0.0")
 PORT = int(os.getenv("PORT", "8899"))
 
 HOME_ASSISTANT_URL = os.getenv("HOME_ASSISTANT_URL", "http://supervisor/core")
+def entity_option(name: str) -> str | None:
+    """An entity ID from the environment, or None when it is unset.
+
+    "null" counts as unset: bashio prints that text for an option the user left empty, and
+    taking it as an entity ID skipped discovery and polled a nonexistent entity forever."""
+    value = (os.getenv(name) or "").strip()
+    return value if value and value != "null" else None
+
+
 # Both are optional. With no lux entity configured the add-on picks one itself at startup
 # (see `discover_lux_entity`), so a fresh install needs no configuration at all.
-SENSOR_ENTITY_ID = os.getenv("SENSOR_ENTITY_ID") or None
-COLOR_ENTITY_ID = os.getenv("COLOR_ENTITY_ID") or None
+SENSOR_ENTITY_ID = entity_option("SENSOR_ENTITY_ID")
+COLOR_ENTITY_ID = entity_option("COLOR_ENTITY_ID")
 
 CLIENT: aiohttp.ClientSession | None = None
 ZEROCONF: AsyncZeroconf | None = None
@@ -176,7 +185,7 @@ async def read_entity_state(entity_id: str) -> float | None:
     ) as response:
         _sensor = await response.json()
         if not _sensor or not _sensor.get("state"):
-            _LOGGER.warning(f"No state found in response: {_sensor}")
+            _LOGGER.warning(f"No state found for {entity_id} in response: {_sensor}")
             return None
         try:
             return float(_sensor["state"])
